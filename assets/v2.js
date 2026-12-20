@@ -11,15 +11,15 @@ const WORK=[
  {s:'she-brew',n:'SHE BREW',t:'Labels for Golden Horizon Brewery',k:'Packaging',y:'2025',c:I+'she-brew/06.jpg',a:I+'she-brew/01.jpg',x:[I+'she-brew/09.jpg']},
  {s:'16-july',u:'posters',n:'POSTERS',t:'Poster pack',k:'Posters',y:'2024',c:I+'16-july/home-in-vino.jpg',a:I+'16-july/home-nobody.jpg',x:[I+'16-july/home-gallery.jpg']}
 ];
-const caseUrl=w=>ROOT+'work/'+(w.u||w.s)+'.html';
-const C={mail:'sobkodana22@gmail.com',be:'https://www.behance.net/danasobko',li:'https://www.linkedin.com/in/danasobko',tg:'https://t.me/ddaannaaba'};
+const caseUrl=w=>ROOT+'work/'+(w.u||w.s);
+const C={mail:'sobkodana22@gmail.com',be:'https://www.behance.net/danasobko',li:'https://www.linkedin.com/in/danasobkolink',tg:'https://t.me/ddaannaaba'};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
 /* links + clock */
 $$('.mailto:not(.btn)').forEach(a=>a.href='mailto:'+C.mail+'?subject='+encodeURIComponent('New project'));
 /* "Start a project" buttons go to the brief form on the contact page (it sends to mail + Telegram) */
 const ROOTURL=(()=>{const l=document.querySelector('link[href$="assets/v2.css"]');return l?l.href.replace(/assets\/v2\.css$/,''):'/'})();
-$$('.btn.mailto').forEach(a=>{a.href=ROOTURL+'contact.html#brief';a.classList.remove('mailto')});
+$$('.btn.mailto').forEach(a=>{a.href=ROOTURL+'contact#brief';a.classList.remove('mailto')});
 $$('.tg').forEach(a=>{a.href=C.tg;a.addEventListener('click',e=>{e.preventDefault();const w=window.open(C.tg,'_blank');if(w)w.opener=null;else setTimeout(()=>location.href=C.tg,300)})});$$('.be').forEach(a=>a.href=C.be);$$('.li').forEach(a=>a.href=C.li);
 const clk=$('#clk');if(clk){const tick=()=>clk.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,15000)}
 
@@ -172,8 +172,8 @@ if(worksEl){
 
 /* tools marquee */
 if($('#track')){
- const TOOLS=['Illustrator','Photoshop','InDesign','After Effects','Figma','Midjourney','Firefly','Nano Banana','ChatGPT','Claude'];
- const ul='<ul>'+TOOLS.map(n=>`<li>${n}</li>`).join('')+'</ul>';
+ const TOOLS=['Illustrator','Photoshop','InDesign','After Effects','Figma'];
+ const li=TOOLS.map(n=>`<li>${n}</li>`).join(''),ul='<ul>'+li+li.replace(/<li>/g,'<li aria-hidden="true">')+'</ul>';   /* listed twice so the line has no gap on wide screens; screen readers hear it once */
  $('#track').innerHTML=ul+ul.replace('<ul>','<ul aria-hidden="true">');
 }
 
@@ -300,11 +300,11 @@ const PT=(()=>{
   await Promise.race([document.fonts.load('800 200px "GC Matrix"'),new Promise(r=>setTimeout(r,900))]);
   const fs=Math.min(W*.42,Hh*.5),o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=Hh;
   ox.font=`800 ${fs}px "GC Matrix",sans-serif`;ox.textAlign='center';ox.textBaseline='middle';ox.fillText('BS',W/2,Hh/2);
-  const px=ox.getImageData(0,0,W,Hh).data,g=W<760?6:8,pts=[];
-  for(let yy=0;yy<Hh;yy+=g)for(let xx=0;xx<W;xx+=g)if(px[(yy*W+xx)*4+3]>128)pts.push([xx,yy,Math.random()]);
+  const px=ox.getImageData(0,0,W,Hh).data,g=W<760?4:5,pts=[];   /* denser grid: crisper letter edges (Dana 2026-12-21) */
+  for(let yy=g/2;yy<Hh;yy+=g)for(let xx=g/2;xx<W;xx+=g)if(px[((yy|0)*W+(xx|0))*4+3]>128)pts.push([xx,yy,Math.random()]);
   const D=1400,t0=performance.now();
   await new Promise(res=>{const step=now=>{const t=Math.min(1,(now-t0)/D);x.fillStyle=INK;x.fillRect(0,0,W,Hh);
-   for(const [px2,py] of pts){const k=cl((t*1.3-(py/Hh)*.5-(px2/W)*.3)/.45);dot('#fff',px2,py,g*.34*sm(k))}
+   x.fillStyle='#fff';x.beginPath();for(const [px2,py] of pts){const r=g*.38*sm(cl((t*1.3-(py/Hh)*.5-(px2/W)*.3)/.45));if(r<.3)continue;x.moveTo(px2+r,py);x.arc(px2,py,r,0,6.2832)}x.fill();
    x.fillStyle='#ffffff99';x.font='500 12px "GC Matrix",sans-serif';x.textBaseline='alphabetic';x.textAlign='left';
    const m=W<760?16:28;x.fillText('BOHDANA SOBKO — BRAND & GRAPHIC DESIGN',m,Hh-m);
    x.textAlign='right';x.fillText(String(Math.round(sm(t)*100)).padStart(3,'0'),W-m,Hh-m);x.textAlign='left';
