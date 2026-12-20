@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danasobko.com/sitemap.xml
