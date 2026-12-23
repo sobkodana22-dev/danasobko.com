@@ -533,7 +533,7 @@ const FORM_URL='https://script.google.com/macros/s/AKfycbyCfn6a353Uw9pcUu4zZqlqQ
  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('hl-in'));return}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;setTimeout(()=>el.classList.add('hl-in'),el.closest('.h1')?900:0);io.unobserve(el)}}),{threshold:.6});els.forEach(e=>io.observe(e))})();
 /* Services FAQ dot field: same behaviour as the About field (dots part and swell around the cursor, a slow wave when idle), without the letters (Dana 2026-12-23) */
-document.querySelectorAll('.sec-grey,.sec-dots').forEach(s=>{const cv=document.createElement('canvas');cv.className='fqc';cv.setAttribute('aria-hidden','true');s.prepend(cv);
+document.querySelectorAll('.sec-dots').forEach(s=>{const cv=document.createElement('canvas'); /* Questions stays plain black: dots hurt reading (Dana 2026-12-23) */cv.className='fqc';cv.setAttribute('aria-hidden','true');s.prepend(cv);
  const x=cv.getContext('2d'),RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let W=0,H=0,G=16,pts=[],m={x:-1e4,y:-1e4},run=false,last=-1e4;
  const size=()=>{const r=s.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
