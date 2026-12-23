@@ -297,10 +297,10 @@ const PT=(()=>{
  /* dir 1 = cover (dots grow), dir -1 = reveal (dots shrink); a lemon wave runs just ahead / just behind the ink */
  const holes=(ox,oy,t)=>{x.globalCompositeOperation='source-over';x.clearRect(0,0,W,Hh);x.fillStyle='#fff';x.fillRect(0,0,W,Hh);x.globalCompositeOperation='destination-out';const md=Math.hypot(Math.max(ox,W-ox),Math.max(oy,Hh-oy));
   for(const [cx,cy] of cells){const d=Math.hypot(cx-ox,cy-oy)/md*.75;const k=cl((t-d)/.4);if(k>0)dot('#000',cx,cy,R*sm(sm(k)))}x.globalCompositeOperation='source-over'};
- let KEEP=null; /* a rect the dots leave open: the page title stays put while the rest dissolves in */
+ let KEEP=null,PC=INK; /* PC: dot colour — ink for the intro, white between pages (Dana 2026-12-23) */
  const frame=(ox,oy,t,dir)=>{x.clearRect(0,0,W,Hh);const md=Math.hypot(Math.max(ox,W-ox),Math.max(oy,Hh-oy));
   for(const [cx,cy,rn] of cells){if(KEEP&&cx>KEEP[0]&&cx<KEEP[2]&&cy>KEEP[1]&&cy<KEEP[3])continue;const d=Math.hypot(cx-ox,cy-oy)/md*.75;
-   let ki=cl((t-d)/.4);if(dir<0)ki=1-ki;dot(INK,cx,cy,R*sm(sm(ki)))}};
+   let ki=cl((t-d)/.4);if(dir<0)ki=1-ki;dot(PC,cx,cy,R*sm(sm(ki)))}};
  const run=(dir,ox,oy,dur)=>new Promise(res=>{const t0=performance.now();cv.classList.add('on');
   const step=now=>{const t=Math.min(1,(now-t0)/dur)*1.15;dir===0?holes(ox,oy,t):frame(ox,oy,t,dir);if(t<1.15)requestAnimationFrame(step);else{if(dir<=0){x.clearRect(0,0,W,Hh);cv.classList.remove('on')}res()}};requestAnimationFrame(step)});
  const full=(c=INK)=>{x.fillStyle=c;x.fillRect(0,0,W,Hh);cv.classList.add('on')};
@@ -329,8 +329,8 @@ const PT=(()=>{
   const first=(()=>{try{const f=!sessionStorage.getItem('seen');sessionStorage.setItem('seen','1');return f}catch(e){return false}})();
   const page=!!s.x&&!first;
   if(page){ /* arriving from another page: the ink dots that covered the old page dissolve from the click point (Dana 2026-12-23) */
-   H.classList.add('pt-dots');H.classList.remove('pt-in','pt-w');const ttl=document.querySelector('.ch h1,#h1');if(ttl){const q=ttl.getBoundingClientRect(),pd=W<760?6:10;if(q.bottom>0&&q.top<Hh)KEEP=[q.left-pd,q.top-pd,q.right+pd,q.bottom+pd]}full();if(KEEP)x.clearRect(KEEP[0],KEEP[1],KEEP[2]-KEEP[0],KEEP[3]-KEEP[1]);ready();const bl=setTimeout(()=>{x.clearRect(0,0,W,Hh);cv.classList.remove('on')},4000);
-   await run(-1,s.x*W,s.y*Hh,750);clearTimeout(bl);KEEP=null;H.classList.remove('pt-dots');return}
+   PC='#fff';full('#fff');H.classList.remove('pt-in','pt-w');ready();const bl=setTimeout(()=>{x.clearRect(0,0,W,Hh);cv.classList.remove('on')},4000);
+   await run(-1,s.x*W,s.y*Hh,750);clearTimeout(bl);PC=INK;return}
   /* failsafe: whatever happens to the animation, never leave the page covered */
   const bail=setTimeout(()=>{x.clearRect(0,0,W,Hh);cv.classList.remove('on');ready()},7000);
   full();H.classList.remove('pt-in','pt-w');await intro();ready();await run(-1,W/2,Hh/2,800);clearTimeout(bail)};
@@ -342,7 +342,7 @@ const PT=(()=>{
   if(u.pathname===location.pathname&&u.search===location.search)return; /* same page / anchors */
   e.preventDefault();if(H.classList.contains('pt-leave'))return;const fx=e.clientX||W/2,fy=e.clientY||Hh/2;
   try{sessionStorage.setItem('pt',JSON.stringify({x:fx/W,y:fy/Hh}))}catch(_){}
-  H.classList.add('pt-leave');run(1,fx,fy,650).then(()=>location.href=u.href)});
+  H.classList.add('pt-leave');PC='#fff';run(1,fx,fy,650).then(()=>location.href=u.href)});
  addEventListener('pageshow',e=>{if(e.persisted){x.clearRect(0,0,W,Hh);cv.classList.remove('on');H.classList.remove('pt-out','pt-w','pt-leave','pt-dots')}});
  return{ready:p};
 })();

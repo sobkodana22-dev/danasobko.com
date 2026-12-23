@@ -901,7 +901,7 @@ html.js .bx-pat>img{visibility:hidden}
 /* section headers: no (01)(02) numbering, the heading speaks for itself (Dana 2026-12-23); kept as an empty cell so the grid does not shift */
 .sh>.lbl:first-child{visibility:hidden}
 /* page-to-page: dots cover from the click and dissolve on the next page; the new page waits on ink, not white (Dana 2026-12-23) */
-html.pt-w{background:#0e0e0e}
+html.pt-w{background:#fff}
 html.pt-dots body,html.pt-dots body>header,html.pt-dots body>main{transition:none!important}
 /* Services FAQ: white with the live dot field from About instead of the grey panel (Dana 2026-12-23) */
 .sec-grey{background:#fff;--ln:#e4e4e4}
@@ -912,4 +912,3 @@ html.pt-dots body,html.pt-dots body>header,html.pt-dots body>main{transition:non
 .sec.sec-grey .sh{border-bottom-color:#fff}
 
 /* page title stays put during the dot transition (Dana 2026-12-23) */
-html.pt-dots .ch h1,html.pt-dots .ch h1 *,html.pt-dots #h1,html.pt-dots #h1 *{transition:none!important;animation:none!important;transform:none!important;opacity:1!important;filter:none!important}
