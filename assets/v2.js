@@ -551,10 +551,4 @@ document.querySelectorAll('.sec-grey,.sec-dots').forEach(s=>{const cv=document.c
  s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;last=performance.now()});
  s.addEventListener('pointerleave',()=>{m.x=m.y=-1e4});
  new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(frame)}).observe(s)});
-/* halftone edges for the black Questions panel: dots grow from nothing into solid black (Dana 2026-12-23) */
-document.querySelectorAll('.sec-grey').forEach(s=>{const mk=c=>{const e=document.createElement('canvas');e.className='fqe '+c;e.setAttribute('aria-hidden','true');s.prepend(e);return e};
- const cs=[mk('t'),mk('b')];const draw=()=>{const W=s.clientWidth,h=parseFloat(getComputedStyle(cs[0]).height)||160,d=Math.min(devicePixelRatio||1,2),G=W<760?7:9;
-  for(const cv of cs){cv.width=W*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.fillStyle='#0e0e0e';x.beginPath();
-   for(let y=G/2;y<h+G;y+=G){const k=Math.min(1,y/h),r=G*.75*k*k*(3-2*k);if(r<.4)continue;const off=((y/G|0)%2)*G/2;
-    for(let xx=off;xx<W+G;xx+=G){x.moveTo(xx+r,y);x.arc(xx,y,r,0,6.2832)}}x.fill()}};
- draw();addEventListener('resize',draw)});
+

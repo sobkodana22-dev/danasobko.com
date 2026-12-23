@@ -910,11 +910,6 @@ html.pt-dots body,html.pt-dots body>header,html.pt-dots body>main{transition:non
 /* Services "Questions": black panel with white live dots (Dana 2026-12-23) */
 .sec.sec-grey{background:#0e0e0e;color:#fff;--ink:#fff;--mut:#ffffff8c;--ln:#ffffff26;--bg:#0e0e0e}
 .sec.sec-grey .sh{border-bottom-color:#fff}
-/* no hard edges: white melts into the black panel and back (Dana 2026-12-23) */
-.sec.sec-grey{--fd:clamp(120px,14vw,220px);background:linear-gradient(#fff 0,#0e0e0e var(--fd),#0e0e0e calc(100% - var(--fd)),#fff 100%);margin-top:0;padding-top:calc(var(--fd) + clamp(24px,3vw,48px));padding-bottom:calc(var(--fd) + clamp(24px,3vw,48px))}
-/* edges dissolve in halftone dots instead of a grey blur (Dana 2026-12-23) */
-.sec.sec-grey{background:linear-gradient(transparent 0,transparent var(--fd),#0e0e0e var(--fd),#0e0e0e calc(100% - var(--fd)),transparent calc(100% - var(--fd)))}
-.sec-grey>.fqe{position:absolute;left:0;width:100%;height:var(--fd);display:block;z-index:-2;pointer-events:none}
-.sec-grey>.fqe.t{top:0}.sec-grey>.fqe.b{bottom:0;transform:scaleY(-1)}
-main .sec.sec-grey{padding-top:calc(var(--fd) + clamp(32px,4vw,64px))!important;padding-bottom:calc(var(--fd) + clamp(24px,3vw,48px))!important;margin-top:clamp(24px,3vw,48px)!important}
+
+/* page title stays put during the dot transition (Dana 2026-12-23) */
 html.pt-dots .ch h1,html.pt-dots .ch h1 *,html.pt-dots #h1,html.pt-dots #h1 *{transition:none!important;animation:none!important;transform:none!important;opacity:1!important;filter:none!important}
