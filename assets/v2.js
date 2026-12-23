@@ -297,8 +297,9 @@ const PT=(()=>{
  /* dir 1 = cover (dots grow), dir -1 = reveal (dots shrink); a lemon wave runs just ahead / just behind the ink */
  const holes=(ox,oy,t)=>{x.globalCompositeOperation='source-over';x.clearRect(0,0,W,Hh);x.fillStyle='#fff';x.fillRect(0,0,W,Hh);x.globalCompositeOperation='destination-out';const md=Math.hypot(Math.max(ox,W-ox),Math.max(oy,Hh-oy));
   for(const [cx,cy] of cells){const d=Math.hypot(cx-ox,cy-oy)/md*.75;const k=cl((t-d)/.4);if(k>0)dot('#000',cx,cy,R*sm(sm(k)))}x.globalCompositeOperation='source-over'};
+ let KEEP=null; /* a rect the dots leave open: the page title stays put while the rest dissolves in */
  const frame=(ox,oy,t,dir)=>{x.clearRect(0,0,W,Hh);const md=Math.hypot(Math.max(ox,W-ox),Math.max(oy,Hh-oy));
-  for(const [cx,cy,rn] of cells){const d=Math.hypot(cx-ox,cy-oy)/md*.75;
+  for(const [cx,cy,rn] of cells){if(KEEP&&cx>KEEP[0]&&cx<KEEP[2]&&cy>KEEP[1]&&cy<KEEP[3])continue;const d=Math.hypot(cx-ox,cy-oy)/md*.75;
    let ki=cl((t-d)/.4);if(dir<0)ki=1-ki;dot(INK,cx,cy,R*sm(sm(ki)))}};
  const run=(dir,ox,oy,dur)=>new Promise(res=>{const t0=performance.now();cv.classList.add('on');
   const step=now=>{const t=Math.min(1,(now-t0)/dur)*1.15;dir===0?holes(ox,oy,t):frame(ox,oy,t,dir);if(t<1.15)requestAnimationFrame(step);else{if(dir<=0){x.clearRect(0,0,W,Hh);cv.classList.remove('on')}res()}};requestAnimationFrame(step)});
@@ -327,7 +328,9 @@ const PT=(()=>{
  const enter=async()=>{let s={};try{s=JSON.parse(sessionStorage.getItem('pt')||'{}');sessionStorage.removeItem('pt')}catch(e){}
   const first=(()=>{try{const f=!sessionStorage.getItem('seen');sessionStorage.setItem('seen','1');return f}catch(e){return false}})();
   const page=!!s.x&&!first;
-  if(page){H.classList.remove('pt-in');ready();requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.remove('pt-w')));return}
+  if(page){ /* arriving from another page: the ink dots that covered the old page dissolve from the click point (Dana 2026-12-23) */
+   H.classList.add('pt-dots');H.classList.remove('pt-in','pt-w');const ttl=document.querySelector('.ch h1,#h1');if(ttl){const q=ttl.getBoundingClientRect(),pd=W<760?6:10;if(q.bottom>0&&q.top<Hh)KEEP=[q.left-pd,q.top-pd,q.right+pd,q.bottom+pd]}full();if(KEEP)x.clearRect(KEEP[0],KEEP[1],KEEP[2]-KEEP[0],KEEP[3]-KEEP[1]);ready();const bl=setTimeout(()=>{x.clearRect(0,0,W,Hh);cv.classList.remove('on')},4000);
+   await run(-1,s.x*W,s.y*Hh,750);clearTimeout(bl);KEEP=null;H.classList.remove('pt-dots');return}
   /* failsafe: whatever happens to the animation, never leave the page covered */
   const bail=setTimeout(()=>{x.clearRect(0,0,W,Hh);cv.classList.remove('on');ready()},7000);
   full();H.classList.remove('pt-in','pt-w');await intro();ready();await run(-1,W/2,Hh/2,800);clearTimeout(bail)};
@@ -337,10 +340,10 @@ const PT=(()=>{
   if(a.target==='_blank'||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);
   if(u.origin!==location.origin||!/^https?:$/.test(u.protocol))return;
   if(u.pathname===location.pathname&&u.search===location.search)return; /* same page / anchors */
-  e.preventDefault();if(H.classList.contains('pt-out'))return;const fx=e.clientX||W/2,fy=e.clientY||Hh/2;
+  e.preventDefault();if(H.classList.contains('pt-leave'))return;const fx=e.clientX||W/2,fy=e.clientY||Hh/2;
   try{sessionStorage.setItem('pt',JSON.stringify({x:fx/W,y:fy/Hh}))}catch(_){}
-  H.classList.add('pt-out');setTimeout(()=>location.href=u.href,480)});
- addEventListener('pageshow',e=>{if(e.persisted){x.clearRect(0,0,W,Hh);cv.classList.remove('on');H.classList.remove('pt-out','pt-w')}});
+  H.classList.add('pt-leave');run(1,fx,fy,650).then(()=>location.href=u.href)});
+ addEventListener('pageshow',e=>{if(e.persisted){x.clearRect(0,0,W,Hh);cv.classList.remove('on');H.classList.remove('pt-out','pt-w','pt-leave','pt-dots')}});
  return{ready:p};
 })();
 
@@ -525,3 +528,33 @@ const FORM_URL='https://script.google.com/macros/s/AKfycbyCfn6a353Uw9pcUu4zZqlqQ
   f.classList.remove('sending')});
  f.addEventListener('input',e=>{const b=e.target.closest('.pf-f');if(b)b.classList.remove('bad')});
 })();
+/* lemon markers: draw in when visible (Dana 2026-12-23) */
+(()=>{const els=document.querySelectorAll('.h1 .g,.stmt>span,.dst .mu');if(!els.length)return;
+ if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('hl-in'));return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;setTimeout(()=>el.classList.add('hl-in'),el.closest('.h1')?900:0);io.unobserve(el)}}),{threshold:.6});els.forEach(e=>io.observe(e))})();
+/* Services FAQ dot field: same behaviour as the About field (dots part and swell around the cursor, a slow wave when idle), without the letters (Dana 2026-12-23) */
+document.querySelectorAll('.sec-grey,.sec-dots').forEach(s=>{const cv=document.createElement('canvas');cv.className='fqc';cv.setAttribute('aria-hidden','true');s.prepend(cv);
+ const x=cv.getContext('2d'),RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let W=0,H=0,G=16,pts=[],m={x:-1e4,y:-1e4},run=false,last=-1e4;
+ const size=()=>{const r=s.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+  G=W<760?13:16;pts=[];for(let y=G/2+(H%G)/2;y<H;y+=G)for(let xx=G/2+(W%G)/2;xx<W;xx+=G)pts.push({ox:xx,oy:y,x:xx,y:y,vx:0,vy:0,h:0})};
+ const frame=t0=>{if(!run)return;x.clearRect(0,0,W,H);const R=W<760?110:170,idle=t0-last>2500&&!RMq,base=G*.11;
+  const wx=W*(.5+.42*Math.sin(t0*.00023)),wy=H*(.5+.38*Math.cos(t0*.00031)),cold=[],hot=[];
+  for(const p of pts){let tx=p.ox,ty=p.oy,hv=0;const dx=p.ox-m.x,dy=p.oy-m.y,d=Math.hypot(dx,dy);
+   if(d<R){const f=1-d/R;tx+=dx/(d+.01)*f*f*G*1.4;ty+=dy/(d+.01)*f*f*G*1.4;hv=f}
+   if(idle){const w=Math.hypot(p.ox-wx,p.oy-wy),f=Math.max(0,1-w/(R*1.6));hv=Math.max(hv,f*.85)}
+   p.h+=(hv-p.h)*.12;p.vx+=(tx-p.x)*.08;p.vy+=(ty-p.y)*.08;p.vx*=.78;p.vy*=.78;p.x+=p.vx;p.y+=p.vy;
+   const r=base+p.h*G*.27;(p.h>.18?hot:cold).push(p.x,p.y,r)}
+  const draw=(a,c)=>{x.beginPath();for(let i=0;i<a.length;i+=3){x.moveTo(a[i]+a[i+2],a[i+1]);x.arc(a[i],a[i+1],a[i+2],0,6.2832)}x.fillStyle=c;x.fill()};
+  const dk=s.classList.contains('sec-grey');draw(cold,dk?'#ffffff24':'#0e0e0e1f');draw(hot,dk?'#ffffff59':'#0e0e0e40');if(!RMq)requestAnimationFrame(frame)};
+ size();addEventListener('resize',size);new ResizeObserver(size).observe(s);
+ s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;last=performance.now()});
+ s.addEventListener('pointerleave',()=>{m.x=m.y=-1e4});
+ new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(frame)}).observe(s)});
+/* halftone edges for the black Questions panel: dots grow from nothing into solid black (Dana 2026-12-23) */
+document.querySelectorAll('.sec-grey').forEach(s=>{const mk=c=>{const e=document.createElement('canvas');e.className='fqe '+c;e.setAttribute('aria-hidden','true');s.prepend(e);return e};
+ const cs=[mk('t'),mk('b')];const draw=()=>{const W=s.clientWidth,h=parseFloat(getComputedStyle(cs[0]).height)||160,d=Math.min(devicePixelRatio||1,2),G=W<760?7:9;
+  for(const cv of cs){cv.width=W*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.fillStyle='#0e0e0e';x.beginPath();
+   for(let y=G/2;y<h+G;y+=G){const k=Math.min(1,y/h),r=G*.75*k*k*(3-2*k);if(r<.4)continue;const off=((y/G|0)%2)*G/2;
+    for(let xx=off;xx<W+G;xx+=G){x.moveTo(xx+r,y);x.arc(xx,y,r,0,6.2832)}}x.fill()}};
+ draw();addEventListener('resize',draw)});

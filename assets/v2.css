@@ -890,3 +890,31 @@ html.js .bx-pat>img{visibility:hidden}
 @media (max-width:760px){.xp-r{row-gap:10px}.xp-y,.xp-r h3,.xp-d{grid-column:1/13}.xp-r h3{margin-bottom:4px}}
 /* 761-1100px: keep the page links (the clock gives way), so tablets and small laptops can still move between pages */
 @media (min-width:761px) and (max-width:1100px){.links{display:flex;grid-column:3/10;gap:22px}.clock{display:none}}
+/* home hero: "they remember." on the lemon marker, same as the About story highlight (Dana 2026-12-23) */
+.h1 .g{color:var(--ink);background:linear-gradient(transparent 8%,var(--acc) 8%,var(--acc) 96%,transparent 96%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.1em}
+/* home About: the key sentence on the lemon marker, like the hero and the About story (Dana 2026-12-23) */
+.about .stmt>span,.stmt>span{color:var(--ink)!important;background:linear-gradient(transparent 10%,var(--acc) 10%,var(--acc) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.1em}
+/* lemon markers draw in left to right when they come into view, like "a detail" in the offer block (Dana 2026-12-23) */
+.h1 .g,.about .stmt>span,.stmt>span,.dst .mu{background:linear-gradient(var(--acc),var(--acc)) 0 55%/0% 86% no-repeat;-webkit-box-decoration-break:slice;box-decoration-break:slice;transition:background-size 1.2s var(--e) .4s}
+.h1 .g.hl-in,.about .stmt>span.hl-in,.stmt>span.hl-in,.dst .mu.hl-in{background-size:100% 86%}
+@media (prefers-reduced-motion:reduce){.h1 .g,.stmt>span,.dst .mu{transition:none}}
+/* section headers: no (01)(02) numbering, the heading speaks for itself (Dana 2026-12-23); kept as an empty cell so the grid does not shift */
+.sh>.lbl:first-child{visibility:hidden}
+/* page-to-page: dots cover from the click and dissolve on the next page; the new page waits on ink, not white (Dana 2026-12-23) */
+html.pt-w{background:#0e0e0e}
+html.pt-dots body,html.pt-dots body>header,html.pt-dots body>main{transition:none!important}
+/* Services FAQ: white with the live dot field from About instead of the grey panel (Dana 2026-12-23) */
+.sec-grey{background:#fff;--ln:#e4e4e4}
+.sec-grey,.sec-dots{position:relative;isolation:isolate}
+.sec-grey>.fqc,.sec-dots>.fqc{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 75% 70% at 50% 50%,#000 40%,transparent 100%)}
+/* Services "Questions": black panel with white live dots (Dana 2026-12-23) */
+.sec.sec-grey{background:#0e0e0e;color:#fff;--ink:#fff;--mut:#ffffff8c;--ln:#ffffff26;--bg:#0e0e0e}
+.sec.sec-grey .sh{border-bottom-color:#fff}
+/* no hard edges: white melts into the black panel and back (Dana 2026-12-23) */
+.sec.sec-grey{--fd:clamp(120px,14vw,220px);background:linear-gradient(#fff 0,#0e0e0e var(--fd),#0e0e0e calc(100% - var(--fd)),#fff 100%);margin-top:0;padding-top:calc(var(--fd) + clamp(24px,3vw,48px));padding-bottom:calc(var(--fd) + clamp(24px,3vw,48px))}
+/* edges dissolve in halftone dots instead of a grey blur (Dana 2026-12-23) */
+.sec.sec-grey{background:linear-gradient(transparent 0,transparent var(--fd),#0e0e0e var(--fd),#0e0e0e calc(100% - var(--fd)),transparent calc(100% - var(--fd)))}
+.sec-grey>.fqe{position:absolute;left:0;width:100%;height:var(--fd);display:block;z-index:-2;pointer-events:none}
+.sec-grey>.fqe.t{top:0}.sec-grey>.fqe.b{bottom:0;transform:scaleY(-1)}
+main .sec.sec-grey{padding-top:calc(var(--fd) + clamp(32px,4vw,64px))!important;padding-bottom:calc(var(--fd) + clamp(24px,3vw,48px))!important;margin-top:clamp(24px,3vw,48px)!important}
+html.pt-dots .ch h1,html.pt-dots .ch h1 *,html.pt-dots #h1,html.pt-dots #h1 *{transition:none!important;animation:none!important;transform:none!important;opacity:1!important;filter:none!important}
