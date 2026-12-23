@@ -307,7 +307,13 @@ const PT=(()=>{
  const intro=async()=>{full();
   await Promise.race([document.fonts.load('800 200px "GC Matrix"'),new Promise(r=>setTimeout(r,900))]);
   const fs=Math.min(W*.42,Hh*.5),o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=Hh;
-  ox.font=`800 ${fs}px "GC Matrix",sans-serif`;ox.textAlign='center';ox.textBaseline='middle';ox.fillText('BS',W/2,Hh/2);
+  ox.font=`800 ${fs}px "GC Matrix",sans-serif`;ox.textBaseline='middle';
+  { /* full mark: BS + heart in a ring, same drawing as the header svg (Dana 2026-12-23) */
+   ox.textBaseline='alphabetic';const cap=ox.measureText('B').actualBoundingBoxAscent;ox.textBaseline='middle';
+   const wB=ox.measureText('BS').width,R=cap*.36,gp=cap*.08,x0=W/2-(wB+gp+2*R)/2,cx=x0+wB+gp+R,cy=Hh/2-cap/2+R,k=2*R/24;
+   ox.textAlign='left';ox.fillText('BS',x0,Hh/2);
+   ox.save();ox.translate(cx-12*k,cy-12*k);ox.scale(k,k);ox.lineWidth=2.6;ox.strokeStyle='#000';ox.beginPath();ox.arc(12,12,10.6,0,6.2832);ox.stroke();
+   ox.fill(new Path2D('M12 18.2l-5.4-5.5a3.2 3.2 0 1 1 5.4-3.8a3.2 3.2 0 1 1 5.4 3.8z'));ox.restore()}
   const px=ox.getImageData(0,0,W,Hh).data,g=W<760?4:5,pts=[];   /* denser grid: crisper letter edges (Dana 2026-12-21) */
   for(let yy=g/2;yy<Hh;yy+=g)for(let xx=g/2;xx<W;xx+=g)if(px[((yy|0)*W+(xx|0))*4+3]>128)pts.push([xx,yy,Math.random()]);
   const D=1400,t0=performance.now();
