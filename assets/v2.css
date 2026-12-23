@@ -912,3 +912,4 @@ html.pt-dots body,html.pt-dots body>header,html.pt-dots body>main{transition:non
 .sec.sec-grey .sh{border-bottom-color:#fff}
 
 /* page title stays put during the dot transition (Dana 2026-12-23) */
+html.pt-leave body{transition-duration:.8s!important}

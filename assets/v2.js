@@ -287,7 +287,7 @@ const PT=(()=>{
  /* inside an iframe (e.g. an editor preview) skip the intro: rAF can be throttled there and the cover would never lift */
  const FR=(()=>{try{return self!==top}catch(e){return true}})();
  if(RM||FR){H.classList.remove('pt-in','pt-w');ready();return{ready:p}}
- const cv=document.createElement('canvas');cv.className='ptc';cv.setAttribute('aria-hidden','true');document.body.append(cv);
+ const cv=document.createElement('canvas');cv.className='ptc';cv.setAttribute('aria-hidden','true');document.documentElement.append(cv); /* outside body: the body fade must not fade the dots */
  const x=cv.getContext('2d'),INK='#0e0e0e',ACC='#f3ee8c';let W,Hh,G,R,cells=[];
  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;cv.width=W*d;cv.height=Hh*d;x.setTransform(d,0,0,d,0,0);
   G=W<760?14:18;R=G*.74;cells=[];for(let yy=G/2;yy<Hh+G;yy+=G)for(let xx=G/2;xx<W+G;xx+=G)cells.push([xx,yy,Math.random()])};
@@ -342,7 +342,7 @@ const PT=(()=>{
   if(u.pathname===location.pathname&&u.search===location.search)return; /* same page / anchors */
   e.preventDefault();if(H.classList.contains('pt-leave'))return;const fx=e.clientX||W/2,fy=e.clientY||Hh/2;
   try{sessionStorage.setItem('pt',JSON.stringify({x:fx/W,y:fy/Hh}))}catch(_){}
-  H.classList.add('pt-leave','pt-out');setTimeout(()=>location.href=u.href,420)}); /* leaving: a quick fade to white, no dots — the dots play only on arrival (Dana 2026-12-23) */
+  H.classList.add('pt-leave','pt-out');PC='#fff';run(1,fx,fy,620).then(()=>location.href=u.href)}); /* leaving: white dots close the page while it fades, so no dark dot pattern shows through (Dana 2026-12-23) */
  addEventListener('pageshow',e=>{if(e.persisted){x.clearRect(0,0,W,Hh);cv.classList.remove('on');H.classList.remove('pt-out','pt-w','pt-leave','pt-dots')}});
  return{ready:p};
 })();
