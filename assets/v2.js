@@ -12,7 +12,7 @@ const WORK=[
  {s:'16-july',u:'posters',n:'POSTERS',t:'Poster pack',k:'Posters',y:'2024',c:I+'16-july/home-in-vino.jpg',a:I+'16-july/home-nobody.jpg',x:[I+'16-july/home-gallery.jpg']}
 ];
 const caseUrl=w=>ROOT+'work/'+(w.u||w.s);
-const C={mail:'sobkodana22@gmail.com',be:'https://www.behance.net/danasobko',li:'https://www.linkedin.com/in/danasobkolink',tg:'https://t.me/ddaannaaba'};
+const C={mail:'sobkodana22@gmail.com',be:'https://www.behance.net/danasobko',li:'https://www.linkedin.com/in/danasobko',tg:'https://t.me/ddaannaaba'};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
 /* links + clock */
@@ -55,7 +55,10 @@ if(logo&&FINE&&!RM){const tn=[...logo.childNodes].find(n=>n.nodeType===3&&n.text
   const lr=lg.getBoundingClientRect(),cs=getComputedStyle(lg),o=document.createElement('canvas');o.width=W;o.height=Hh;const ox=o.getContext('2d',{willReadFrequently:true});
   ox.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;ox.textBaseline='alphabetic';ox.fillStyle='#000';
   const mt=ox.measureText(lg.textContent),bx=lr.left-r.left+PX,by=lr.top-r.top+PY+(lr.height+mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2;
-  ox.fillText(lg.textContent,bx,by);const dd=ox.getImageData(0,0,W,Hh).data,G=1.9;pts=[];
+  ox.fillText(lg.textContent,bx,by);
+  const hm=logo.querySelector('.hrt svg');if(hm){const sr=hm.getBoundingClientRect(),sc=sr.width/24;ox.save();ox.translate(sr.left-r.left+PX,sr.top-r.top+PY);ox.scale(sc,sc);   /* the heart mark flies apart with the letters */
+   ox.strokeStyle='#000';ox.lineWidth=2.6;ox.beginPath();ox.arc(12,12,10.6,0,6.2832);ox.stroke();ox.fill(new Path2D(hm.querySelector('path').getAttribute('d')));ox.restore()}
+  const dd=ox.getImageData(0,0,W,Hh).data,G=1.9;pts=[];
   for(let yy=0;yy<Hh;yy+=G)for(let xx=0;xx<W;xx+=G)if(dd[((yy|0)*W+(xx|0))*4+3]>140)pts.push({ox:xx,oy:yy,x:xx,y:yy,vx:0,vy:0,r:1.1})};
  const frame=()=>{x.clearRect(0,0,W,Hh);let settled=true;const cx=W/2,cy=Hh/2;
   for(const p of pts){
@@ -132,8 +135,8 @@ function count(el){const n=+el.dataset.n,sup=el.querySelector('sup'),sup2=sup?su
 
 /* ================= HOME ================= */
 const tilesEl=$('#tiles');let TILES=[],POOL=[],cycle=null;
+if($('#h1'))split($('#h1'));   /* headline word reveal works without the tiles too */
 if(tilesEl){
- split($('#h1'));
  WORK.forEach((w,i)=>[w.c,w.a,...w.x].forEach(src=>POOL.push({src,i})));
  [0,9,6,15].forEach((s,k)=>{const f=document.createElement('a');f.className='tile';f.style.setProperty('--d',k);
   f.innerHTML='<div class="ph"><canvas role="img"></canvas></div><div class="fc"><span class="nm"><span></span></span><span class="mut kd"></span></div>';
@@ -158,11 +161,13 @@ if(worksEl){
   const c={a,w,ht:null};
   /* the picture prints in through the dots while the card is on screen and dissolves back to white once it scrolls away */
   c.vis=false;c.ht=new Ht($('canvas',a),FINE?7:5);$('img',a).style.visibility='hidden';
-  const show=()=>{if(c.vis)return;c.vis=true;a.classList.add('on');if(c.cv)c.ht.to(c.hov&&c.al?c.al:c.cv,1600)};
-  const hide=()=>{if(!c.vis)return;c.vis=false;a.classList.remove('on');if(c.cv)c.ht.to(WHITE,1100)};
-  Promise.all([load(w.c),load(w.a)]).then(([cv,al])=>{c.cv=cv;c.al=al;if(c.vis)c.ht.to(cv,1600)});
-  new IntersectionObserver(([e])=>{const r=e.intersectionRatio;if(e.isIntersecting&&r>=.3)show();else if(!e.isIntersecting||r<.12)hide()},{threshold:[0,.12,.3,.5]}).observe(a);
-  if(FINE){a.addEventListener('mouseenter',()=>{c.hov=true;c.vis&&c.al&&c.ht.to(c.al,1700)});a.addEventListener('mouseleave',()=>{c.hov=false;c.vis&&c.cv&&c.ht.to(c.cv,1700)})}});
+  const show=()=>{if(c.vis)return;c.vis=true;a.classList.add('on');if(c.cv)c.ht.to(c.hov&&c.al?c.al:c.cv,750)};
+  const hide=()=>{};   /* once shown, a card stays: no fade back to white on scroll (Dana 2026-12-21) */
+  /* pictures load only when the card comes near the screen; the hover picture follows once the cover is in (speed, Dana 2026-12-21) */
+  const getAl=()=>load(w.a).then(al=>{c.al=al;if(c.hov&&c.vis&&al)c.ht.to(al,1700)});
+  const near=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;near.disconnect();load(w.c).then(cv=>{c.cv=cv;if(c.vis&&cv)c.ht.to(c.hov&&c.al?c.al:cv,750);if(FINE)setTimeout(getAl,1200)})},{rootMargin:'1500px 0px'});near.observe(a);
+  new IntersectionObserver(([e])=>{if(e.isIntersecting)show()},{threshold:0}).observe(a);
+  if(FINE){a.addEventListener('mouseenter',()=>{c.hov=true;if(!c.al)getAl();c.vis&&c.al&&c.ht.to(c.al,1700)});a.addEventListener('mouseleave',()=>{c.hov=false;c.vis&&c.cv&&c.ht.to(c.cv,1700)})}});
  /* filters (work page) */
  const fl=$('#filters');
  if(fl){const ks=['All',...new Set(WORK.map(w=>w.k))];fl.innerHTML=ks.map(k=>`<button type="button" class="chip${k==='All'?' on':''}" data-k="${k}">${k} <sup>${k==='All'?WORK.length:WORK.filter(w=>w.k===k).length}</sup></button>`).join('');
@@ -233,20 +238,23 @@ $$('.copy').forEach(cp=>cp.onclick=async()=>{try{await navigator.clipboard.write
 const st=$('#stage');let resize=()=>{};
 if(st){
  const cv=$('#dots'),x=cv.getContext('2d'),ring=$('#ring');
- const WORDS=[['BS®'],['SAY','HELLO'],['LET’S','TALK']];
+ const WORDS=[['SAY','HELLO'],['LET’S','TALK']];   /* only the two words, no logo frame (Dana 2026-12-21) */
  let W=0,Hh=0,D=1,gap=9,dots=[],wi=0,run=false,mouse={x:-1e4,y:-1e4},lastHit=0,idleT=0;
  const targets=word=>{const o=document.createElement('canvas');o.width=W;o.height=Hh;const ox=o.getContext('2d',{willReadFrequently:true});
   const lines=(W<760&&word.length>1)?word:[word.join(' ')];let fs=300;ox.font=`400 ${fs}px 'GC Matrix', Akihiko`;
   const mw=Math.max(...lines.map(l=>ox.measureText(l).width));fs=Math.min(fs*W*.86/mw,(Hh*.62)/(lines.length*.86));ox.font=`400 ${fs}px 'GC Matrix', Akihiko`;
-  ox.textAlign='center';ox.textBaseline='middle';ox.fillStyle='#fff';const lh=fs*.9,top=Hh*.52-(lines.length-1)*lh/2;lines.forEach((l,k)=>ox.fillText(l,W/2,top+k*lh));
+  ox.textAlign='center';ox.textBaseline='middle';ox.fillStyle='#fff';const lh=fs*.9,top=Hh*.52-(lines.length-1)*lh/2;lines.forEach((l,k)=>{const y=top+k*lh;if(l!=='BS®'){ox.fillText(l,W/2,y);return}
+   ox.textBaseline='alphabetic';const cap=ox.measureText('B').actualBoundingBoxAscent;ox.textBaseline='middle';const wB=ox.measureText('BS').width,R=cap*.37,gp=cap*.1,x0=W/2-(wB+gp+2*R)/2,cx=x0+wB+gp+R,cy=y-ox.measureText('B').actualBoundingBoxAscent+R;
+   ox.textAlign='left';ox.fillText('BS',x0,y);ox.textAlign='center';ox.strokeStyle='#fff';ox.lineWidth=R*.26;ox.beginPath();ox.arc(cx,cy,R-ox.lineWidth/2,0,6.2832);ox.stroke();
+   const q=R*.82,r=.27*q,ly=cy-.14*q;ox.beginPath();ox.arc(cx-r,ly,r,0,6.2832);ox.arc(cx+r,ly,r,0,6.2832);ox.fill();ox.beginPath();ox.moveTo(cx-2*r+.02*q,ly+.1*q);ox.lineTo(cx,cy+.56*q);ox.lineTo(cx+2*r-.02*q,ly+.1*q);ox.lineTo(cx,ly);ox.closePath();ox.fill()});
   const d=ox.getImageData(0,0,W,Hh).data,pts=[];for(let y=gap/2;y<Hh;y+=gap)for(let xx=gap/2;xx<W;xx+=gap){if(d[((y|0)*W+(xx|0))*4+3]>128)pts.push([xx,y])}return pts};
- let box=null;const inWord=(px,py)=>wi>0&&box&&px>box[0]-24&&px<box[2]+24&&py>box[1]-24&&py<box[3]+24;
+ let box=null;const inWord=(px,py)=>box&&px>box[0]-24&&px<box[2]+24&&py>box[1]-24&&py<box[3]+24;
  const setWord=(n,burst)=>{wi=n;const pts=targets(WORDS[wi]);box=pts.length?[Math.min(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[1]))]:null;st.classList.toggle('mail',inWord(mouse.x,mouse.y));$('#wn').textContent='0'+(wi+1)+' / 0'+WORDS.length;
   for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
   while(dots.length<pts.length)dots.push({x:Math.random()*W,y:Hh+Math.random()*80,vx:0,vy:0,tx:0,ty:0,a:0,ta:1});
   dots.forEach((p,i)=>{if(i<pts.length){p.tx=pts[i][0];p.ty=pts[i][1];p.ta=1}else{p.tx=Math.random()*W;p.ty=Hh+20+Math.random()*60;p.ta=0}});
   if(burst){dots.forEach(p=>{const dx=p.x-burst.x,dy=p.y-burst.y,d=Math.hypot(dx,dy)+1,k=Math.max(0,1-d/(W*.6))*26;p.vx+=dx/d*k+(Math.random()-.5)*6;p.vy+=dy/d*k+(Math.random()-.5)*6})}};
- resize=()=>{const r=st.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=Math.round(r.width);Hh=Math.round(r.height);if(!W||!Hh)return;cv.width=W*D;cv.height=Hh*D;x.setTransform(D,0,0,D,0,0);gap=W<760?7:W<1200?8:9;setWord(wi)};
+ resize=()=>{const r=st.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=Math.round(r.width);Hh=Math.round(r.height);if(!W||!Hh)return;cv.width=W*D;cv.height=Hh*D;x.setTransform(D,0,0,D,0,0);gap=W<760?6:W<1800?7:8;setWord(wi)};
  const R=()=>W<760?80:130;
  const frame=()=>{if(!run)return;const t=performance.now();x.clearRect(0,0,W,Hh);const rr=R(),rad=gap*.36;
   const wob=t*.0012;x.beginPath();const hot=[];
@@ -305,7 +313,7 @@ const PT=(()=>{
   const D=1400,t0=performance.now();
   await new Promise(res=>{const step=now=>{const t=Math.min(1,(now-t0)/D);x.fillStyle=INK;x.fillRect(0,0,W,Hh);
    x.fillStyle='#fff';x.beginPath();for(const [px2,py] of pts){const r=g*.38*sm(cl((t*1.3-(py/Hh)*.5-(px2/W)*.3)/.45));if(r<.3)continue;x.moveTo(px2+r,py);x.arc(px2,py,r,0,6.2832)}x.fill();
-   x.fillStyle='#ffffff99';x.font='500 12px "GC Matrix",sans-serif';x.textBaseline='alphabetic';x.textAlign='left';
+   x.fillStyle='#ffffff99';x.font='500 14px "GC Matrix",sans-serif';x.textBaseline='alphabetic';x.textAlign='left';
    const m=W<760?16:28;x.fillText('BOHDANA SOBKO — BRAND & GRAPHIC DESIGN',m,Hh-m);
    x.textAlign='right';x.fillText(String(Math.round(sm(t)*100)).padStart(3,'0'),W-m,Hh-m);x.textAlign='left';
    if(t<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
