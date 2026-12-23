@@ -342,7 +342,7 @@ const PT=(()=>{
   if(u.pathname===location.pathname&&u.search===location.search)return; /* same page / anchors */
   e.preventDefault();if(H.classList.contains('pt-leave'))return;const fx=e.clientX||W/2,fy=e.clientY||Hh/2;
   try{sessionStorage.setItem('pt',JSON.stringify({x:fx/W,y:fy/Hh}))}catch(_){}
-  H.classList.add('pt-leave');PC='#fff';run(1,fx,fy,650).then(()=>location.href=u.href)});
+  H.classList.add('pt-leave','pt-out');setTimeout(()=>location.href=u.href,420)}); /* leaving: a quick fade to white, no dots — the dots play only on arrival (Dana 2026-12-23) */
  addEventListener('pageshow',e=>{if(e.persisted){x.clearRect(0,0,W,Hh);cv.classList.remove('on');H.classList.remove('pt-out','pt-w','pt-leave','pt-dots')}});
  return{ready:p};
 })();
