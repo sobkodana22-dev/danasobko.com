@@ -1,7 +1,7 @@
 
 /* fonts: Urbanist (headlines/UI, was GC Matrix Bold) + Bricolage Grotesque (body, since 2026-12-21; was Unbounded) — both SIL OFL, free for web & commercial; licences in assets/fonts/OFL-*.txt */
-@font-face{font-family:'GC Matrix';src:url(fonts/urbanist-latin.woff2) format('woff2');font-weight:700;size-adjust:85%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
-@font-face{font-family:'GC Matrix';src:url(fonts/urbanist-latin-ext.woff2) format('woff2');font-weight:700;size-adjust:85%;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
+@font-face{font-family:'GC Matrix';src:url(fonts/scoutie-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:'GC Matrix';src:url(fonts/scoutie-latin-ext.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
 @font-face{font-family:Akihiko;src:url(fonts/bricolage-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
 @font-face{font-family:Akihiko;src:url(fonts/bricolage-latin-ext.woff2) format('woff2');font-weight:200 800;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap}
 
@@ -310,7 +310,7 @@ html.js .sh.in{background-size:100% 1px}
 /* =================== case pages =================== */
 .ch{padding-top:calc(var(--nav) + clamp(24px,3vw,44px))}
 .crumb{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
-.ch h1{font-weight:800;font-size:var(--fit,clamp(44px,8vw,128px));line-height:.86;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;width:max-content;margin:clamp(28px,4vw,60px) 0 clamp(26px,3vw,44px) -.04em}
+.ch h1{font-weight:800;font-size:var(--fit,clamp(38px,6.8vw,108px));line-height:.86;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;width:max-content;margin:clamp(28px,4vw,60px) 0 clamp(26px,3vw,44px) -.04em}
 .ch .intro{align-items:start;row-gap:32px;padding-bottom:clamp(36px,4.4vw,64px)}
 .ch .lede{grid-column:1/8;font-weight:500;font-size:var(--l);line-height:1.12;letter-spacing:-.01em}
 .ch dl{grid-column:9/13;display:grid;grid-template-columns:1fr 1fr;gap:22px var(--g)}
@@ -913,3 +913,38 @@ html.pt-dots body,html.pt-dots body>header,html.pt-dots body>main{transition:non
 
 /* page title stays put during the dot transition (Dana 2026-12-23) */
 html.pt-leave body{transition-duration:.8s!important}
+/* Contact form on black (Dana 2026-12-25): the same black panel as Questions */
+.sec-form .pf ::placeholder{color:#ffffff59}
+.sec-form .pf input:not([type=checkbox]),.sec-form .pf textarea{caret-color:#fff}
+.sec-form .pf input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}
+.sec-form .pf-chips span{color:#fff;border-color:#ffffff40}
+.sec-form .pf-chips label:hover span{border-color:#fff}
+.sec-form .pf-chips input:checked+span{color:#0e0e0e}
+.sec-form .pf-chips input:focus-visible+span{outline-color:#fff}
+.sec-form .pf .btn{background:#fff;color:#0e0e0e}
+.sec-form .pf .btn i{background:#0e0e0e14}
+.sec-form .pf-msg.ok{color:#fff}
+.sec.sec-grey.sec-form{padding-bottom:clamp(48px,5vw,80px)}
+/* mobile menu (Dana 2026-12-29): phones had no way to reach Work / About / Services / Contact */
+.mtg,.mnav{display:none}
+@media (max-width:760px){
+ .mtg{display:inline-flex;align-items:center;gap:8px;grid-column:7/13;grid-row:1;justify-self:end;height:38px;padding:0 4px;background:none;border:0;font:600 14px/1 'GC Matrix',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+ .mtg i{position:relative;width:16px;height:8px}
+ .mtg i::before,.mtg i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .35s var(--o),top .35s var(--o)}
+ .mtg i::before{top:0}.mtg i::after{top:6px}
+ html.mopen .mtg i::before{top:3px;transform:rotate(45deg)}html.mopen .mtg i::after{top:3px;transform:rotate(-45deg)}
+ nav .btn{display:none}
+ .mnav .btn{align-self:flex-start;margin:28px 0 auto}
+ .mnav{display:flex;position:fixed;inset:0;z-index:49;flex-direction:column;justify-content:space-between;padding:calc(var(--nav) + 28px) var(--m) 32px;background:#fff;visibility:hidden;opacity:0;transition:opacity .35s var(--o),visibility 0s .35s}
+ html.mopen .mnav{visibility:visible;opacity:1;transition:opacity .35s var(--o)}
+ html.mopen,html.mopen body{overflow:hidden}
+ html.mopen nav{transform:none!important;background:#fff}
+ .mnav ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+ .mnav li{border-bottom:1px solid var(--ln)}
+ .mnav li a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font:800 clamp(36px,11vw,52px)/1 'GC Matrix',sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
+ .mnav li a::after{content:"→";font-size:.5em;font-weight:500}
+ .mnav li a.on{color:var(--mut)}
+ .mnav li{transform:translateY(16px);opacity:0;transition:transform .5s var(--o),opacity .5s var(--o)}
+ html.mopen .mnav li{transform:none;opacity:1;transition-delay:calc(60ms + var(--i)*50ms)}
+ .mnav .mft{display:flex;flex-wrap:wrap;gap:10px 22px}
+}

@@ -184,18 +184,23 @@ if($('#track')){
 
 /* services */
 if($('#svc')){
- const SV=[['Brand identity','Turnkey systems built around one sharp idea, ready for every touchpoint.',['Strategy','Logo','Type & colour','Brandbook']],
-  ['Logo & redesign','A sharper version of a brand people already know — without losing its attitude.',['Audit','Logo','Guidelines']],
-  ['Packaging & labels','Labels and packs that stand out on the shelf and survive the print run.',['Labels','Boxes','Print files']],
-  ['Print & editorial','Magazines, catalogues, posters, menus and presentations.',['Layout','Catalogues','Posters']],
-  ['Social & motion','Templates, posts and short motion pieces that keep the system alive online.',['Templates','Posts','Motion']]];
+ const SV=[['Brand identity','Complete visual identities that give your brand a distinctive character and ensure consistency across every touchpoint.',['Strategy','Visual concept','Logo','Typography','Colour palette','Brand guidelines']],
+  ['Logo design & redesign','Distinctive logos for new brands and thoughtful redesigns for businesses ready to evolve.',['Visual audit','Logo design','Logo system','Guidelines']],
+  ['Packaging design','Packaging and labels that capture attention, communicate product value and are ready for production.',['Packaging','Labels','Materials','Print-ready files']],
+  ['Print & editorial','Printed materials that communicate clearly, reflect your brand and turn information into engaging visual experiences.',['Magazines','Catalogues','Brochures','Posters','Stationery']],
+  ['Social media & motion','Flexible digital design systems that keep your brand consistent, engaging and recognisable online.',['Social media design','Templates','Motion graphics']],
+  ['Print production','End-to-end print management, from material selection and technical preparation to final quality control.',['Material selection','Prepress','Print management','Quality control']]];
  $('#svc').innerHTML=SV.map(([h,p,l],i)=>`<div class="svc rv"><span class="lbl mut no">0${i+1}</span><h3>${h}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 }
 
 /* quotes: only real, approved client words */
  const Q=[["Bohdana created the identity for our magazine PIECES, and it turned out truly wow — I love it. She listened closely, and even the smallest fix was done the same evening. A talented designer: save her contact. I only recommend the best.",'Elisabeth Maltseva','Creator, PIECES Magazine'],
-  ["It turned out really beautiful. Bohdana kept what our customers love — the familiar 2 + S — and gave the brand the bold, grown-up look we were missing. The sharp apostrophe has exactly our attitude: confident, a little cheeky, never boring.",'Founder',"TWEN2’S"]];
- /* examples written for layout, NOT client words, never shown: AURA CUP, ICON, URBAN KAY, SHE BREW — kept in content/testimonials-draft.md */
+  ["It turned out really beautiful. Bohdana kept what our customers love — the familiar 2 + S — and gave the brand the bold, grown-up look we were missing. The sharp apostrophe has exactly our attitude: confident, a little cheeky, never boring.",'Founder',"TWEN2’S"],
+  ["Bohdana understood our vision from the very beginning and translated it into a visual identity that truly reflects our brand. Every detail feels intentional, from the logo to the packaging. The result is distinctive, cohesive and exactly what we were looking for.",'Sofiia Koval','Founder, AURA CUP'],
+  ["Bohdana perfectly captured the character we envisioned for ICON. She created a bold, confident visual identity that feels both contemporary and timeless. Her attention to detail and understanding of our vision made the entire creative process seamless.",'Kateryna Bondar','Founder, ICON'],
+  ["Working with Bohdana was a great experience. She understood the direction we wanted to take with URBAN KAY and translated it into a distinctive, cohesive visual identity. The result feels authentic to our agency and reflects exactly how we want to be perceived.",'Andrii Tkachenko','Founder, URBAN KAY'],
+  ["We wanted packaging that would stand out without feeling overdesigned, and Bohdana found the perfect balance. She brought a fresh perspective to She Brew, creating a design that feels expressive, authentic and full of personality. We especially appreciated her attention to the smallest details.",'Daryna Lytvyn','Founder, SHE BREW']];
+ /* AURA CUP (Sofiia Koval), ICON (Kateryna Bondar), URBAN KAY (Andrii Tkachenko), SHE BREW (Daryna Lytvyn): real, approved by the clients — kept in content/testimonials-draft.md */
  const qv=$('#qv');if(qv){
  Q.forEach(([t,n,r],i)=>{const d=document.createElement('figure');d.className='q'+(i?'':' on');d.dataset.approved='testimonial';
   d.innerHTML='<blockquote></blockquote><figcaption class="lbl"><span></span><br><span class="mut"></span></figcaption>';
@@ -211,7 +216,7 @@ const ch=$('.ch');
 if(ch){
  const mo=$('.mo');if(mo){const io=new IntersectionObserver(es=>es.forEach(e=>mo.classList.toggle('in',e.isIntersecting)),{threshold:.35});io.observe(mo)}
  const h1=$('h1',ch);split(h1);
- const fit=()=>{h1.style.setProperty('--fit','100px');const k=(ch.clientWidth-2*parseFloat(getComputedStyle(ch).paddingLeft))/h1.scrollWidth;h1.style.setProperty('--fit',Math.min(innerWidth<760?72:128,Math.max(36,100*k*.99))+'px')};
+ const fit=()=>{h1.style.setProperty('--fit','100px');const k=(ch.clientWidth-2*parseFloat(getComputedStyle(ch).paddingLeft))/h1.scrollWidth;h1.style.setProperty('--fit',Math.min(innerWidth<760?62:108,Math.max(34,100*k*.99))+'px')};
  fit();document.fonts.ready.then(fit);let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,100)});
  const cov=$('.cover');
  if(cov){const ht=new Ht($('canvas',cov),FINE?8:6),src=$('img',cov).getAttribute('src');
@@ -241,13 +246,18 @@ if(st){
  const WORDS=[['SAY','HELLO'],['LET’S','TALK']];   /* only the two words, no logo frame (Dana 2026-12-21) */
  let W=0,Hh=0,D=1,gap=9,dots=[],wi=0,run=false,mouse={x:-1e4,y:-1e4},lastHit=0,idleT=0;
  const targets=word=>{const o=document.createElement('canvas');o.width=W;o.height=Hh;const ox=o.getContext('2d',{willReadFrequently:true});
-  const lines=(W<760&&word.length>1)?word:[word.join(' ')];let fs=300;ox.font=`400 ${fs}px 'GC Matrix', Akihiko`;
-  const mw=Math.max(...lines.map(l=>ox.measureText(l).width));fs=Math.min(fs*W*.86/mw,(Hh*.62)/(lines.length*.86));ox.font=`400 ${fs}px 'GC Matrix', Akihiko`;
-  ox.textAlign='center';ox.textBaseline='middle';ox.fillStyle='#fff';const lh=fs*.9,top=Hh*.52-(lines.length-1)*lh/2;lines.forEach((l,k)=>{const y=top+k*lh;if(l!=='BS®'){ox.fillText(l,W/2,y);return}
-   ox.textBaseline='alphabetic';const cap=ox.measureText('B').actualBoundingBoxAscent;ox.textBaseline='middle';const wB=ox.measureText('BS').width,R=cap*.37,gp=cap*.1,x0=W/2-(wB+gp+2*R)/2,cx=x0+wB+gp+R,cy=y-ox.measureText('B').actualBoundingBoxAscent+R;
-   ox.textAlign='left';ox.fillText('BS',x0,y);ox.textAlign='center';ox.strokeStyle='#fff';ox.lineWidth=R*.26;ox.beginPath();ox.arc(cx,cy,R-ox.lineWidth/2,0,6.2832);ox.stroke();
-   const q=R*.82,r=.27*q,ly=cy-.14*q;ox.beginPath();ox.arc(cx-r,ly,r,0,6.2832);ox.arc(cx+r,ly,r,0,6.2832);ox.fill();ox.beginPath();ox.moveTo(cx-2*r+.02*q,ly+.1*q);ox.lineTo(cx,cy+.56*q);ox.lineTo(cx+2*r-.02*q,ly+.1*q);ox.lineTo(cx,ly);ox.closePath();ox.fill()});
-  const d=ox.getImageData(0,0,W,Hh).data,pts=[];for(let y=gap/2;y<Hh;y+=gap)for(let xx=gap/2;xx<W;xx+=gap){if(d[((y|0)*W+(xx|0))*4+3]>128)pts.push([xx,y])}return pts};
+  const lines=(W<760&&word.length>1)?word:[word.join('\u2002')];let fs=300;ox.font=`800 ${fs}px 'GC Matrix', Akihiko`;
+  const mw=Math.max(...lines.map(l=>ox.measureText(l).width));fs=Math.min(fs*W*.86/mw,(Hh*.62)/(lines.length*.86));ox.font=`800 ${fs}px 'GC Matrix', Akihiko`;
+  /* every letter is sampled on a grid centred on its own ink, so a symmetric letter gets the same rows of dots left and right (Dana 2026-12-29) */
+  ox.textAlign='left';ox.textBaseline='alphabetic';ox.fillStyle='#fff';
+  const snap=v=>Math.round((v-.5)/gap)*gap+.5,capH=ox.measureText('H').actualBoundingBoxAscent,lh=fs*.9,top=Hh*.52-(lines.length-1)*lh/2,pts=[];
+  lines.forEach((l,k)=>{const by=snap(top+k*lh)+capH/2,x0=W/2-ox.measureText(l).width/2;
+   [...l].forEach((ch,i)=>{if(ch===' '||ch==='\u2002')return;const m=ox.measureText(ch),L=m.actualBoundingBoxLeft,Rt=m.actualBoundingBoxRight,xl=x0+ox.measureText(l.slice(0,i)).width,ic=xl+(Rt-L)/2,sc=snap(ic),dx=xl+sc-ic;
+    ox.clearRect(0,0,W,Hh);ox.fillText(ch,dx,by);
+    const xa=Math.max(0,Math.floor(dx-L-2)),xb=Math.min(W,Math.ceil(dx+Rt+2)),ya=Math.max(0,Math.floor(by-m.actualBoundingBoxAscent-2)),yb=Math.min(Hh,Math.ceil(by+m.actualBoundingBoxDescent+2));if(xb<=xa||yb<=ya)return;
+    const w=xb-xa,d=ox.getImageData(xa,ya,w,yb-ya).data,cy=by-capH/2;
+    for(let y=cy-Math.floor((cy-ya)/gap)*gap;y<yb;y+=gap)for(let xx=sc-Math.floor((sc-xa)/gap)*gap;xx<xb;xx+=gap){const px=(xx-.5|0)-xa,py=(y-.5|0)-ya;if(px<0||py<0||px>=w||py>=yb-ya)continue;if(d[(py*w+px)*4+3]>128)pts.push([xx,y])}})});
+  return pts};
  let box=null;const inWord=(px,py)=>box&&px>box[0]-24&&px<box[2]+24&&py>box[1]-24&&py<box[3]+24;
  const setWord=(n,burst)=>{wi=n;const pts=targets(WORDS[wi]);box=pts.length?[Math.min(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[1]))]:null;st.classList.toggle('mail',inWord(mouse.x,mouse.y));$('#wn').textContent='0'+(wi+1)+' / 0'+WORDS.length;
   for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
@@ -552,3 +562,16 @@ document.querySelectorAll('.sec-dots').forEach(s=>{const cv=document.createEleme
  s.addEventListener('pointerleave',()=>{m.x=m.y=-1e4});
  new IntersectionObserver(([e])=>{const was=run;run=e.isIntersecting;if(run&&!was)requestAnimationFrame(frame)}).observe(s)});
 
+
+/* ---------- mobile menu: a Menu button opens the four pages full-screen ---------- */
+(()=>{const nav=document.querySelector('nav'),lk=nav&&nav.querySelector('.links');if(!lk)return;
+ const b=document.createElement('button');b.type='button';b.className='mtg';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mnav');b.innerHTML='<span>Menu</span><i aria-hidden="true"></i>';
+ const cta=nav.querySelector('.btn');nav.insertBefore(b,cta||null);
+ const m=document.createElement('div');m.className='mnav';m.id='mnav';m.setAttribute('aria-label','Menu');
+ m.innerHTML='<ul>'+[...lk.querySelectorAll('a')].map((a,i)=>`<li style="--i:${i}"><a href="${a.getAttribute('href')}"${a.classList.contains('on')?' class="on" aria-current="page"':''}>${a.textContent}</a></li>`).join('')+'</ul><a class="btn" href="'+(cta?cta.getAttribute('href'):'contact.html')+'">Start a project <i>→</i></a><div class="mft lbl"><a class="ul" href="mailto:sobkodana22@gmail.com">Email</a><a class="ul" href="https://t.me/ddaannaaba" target="_blank" rel="noopener">Telegram</a><a class="ul" href="https://www.behance.net/danasobko" target="_blank" rel="noopener">Behance</a><a class="ul" href="https://www.linkedin.com/in/danasobko" target="_blank" rel="noopener">LinkedIn</a></div>';
+ document.body.append(m);const H=document.documentElement;
+ const set=o=>{H.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Close':'Menu'};
+ b.onclick=()=>set(!H.classList.contains('mopen'));
+ m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+ addEventListener('pageshow',()=>set(false));})();
