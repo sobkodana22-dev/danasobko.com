@@ -246,13 +246,14 @@ if(st){
  const WORDS=[['SAY','HELLO'],['LET’S','TALK']];   /* only the two words, no logo frame (Dana 2026-12-21) */
  let W=0,Hh=0,D=1,gap=9,dots=[],wi=0,run=false,mouse={x:-1e4,y:-1e4},lastHit=0,idleT=0;
  const targets=word=>{const o=document.createElement('canvas');o.width=W;o.height=Hh;const ox=o.getContext('2d',{willReadFrequently:true});
-  const lines=(W<760&&word.length>1)?word:[word.join('\u2002')];let fs=300;ox.font=`800 ${fs}px 'GC Matrix', Akihiko`;
-  const mw=Math.max(...lines.map(l=>ox.measureText(l).width));fs=Math.min(fs*W*.86/mw,(Hh*.62)/(lines.length*.86));ox.font=`800 ${fs}px 'GC Matrix', Akihiko`;
+  const lines=(W<760&&word.length>1)?word:[word.join('\u2002')];const sm=W<760,wt=sm?600:800,tr=sm?.08:0,tw=l=>ox.measureText(l).width+([...l].length-1)*tr*fs;   /* phones: lighter letters with air between them so they don't merge (Dana 2026-12-29) */
+  let fs=300;ox.font=`${wt} ${fs}px 'GC Matrix', Akihiko`;
+  const mw=Math.max(...lines.map(tw));fs=Math.min(fs*W*(sm?.8:.86)/mw,(Hh*.62)/(lines.length*.86));ox.font=`${wt} ${fs}px 'GC Matrix', Akihiko`;
   /* every letter is sampled on a grid centred on its own ink, so a symmetric letter gets the same rows of dots left and right (Dana 2026-12-29) */
   ox.textAlign='left';ox.textBaseline='alphabetic';ox.fillStyle='#fff';
   const snap=v=>Math.round((v-.5)/gap)*gap+.5,capH=ox.measureText('H').actualBoundingBoxAscent,lh=fs*.9,top=Hh*.52-(lines.length-1)*lh/2,pts=[];
-  lines.forEach((l,k)=>{const by=snap(top+k*lh)+capH/2,x0=W/2-ox.measureText(l).width/2;
-   [...l].forEach((ch,i)=>{if(ch===' '||ch==='\u2002')return;const m=ox.measureText(ch),L=m.actualBoundingBoxLeft,Rt=m.actualBoundingBoxRight,xl=x0+ox.measureText(l.slice(0,i)).width,ic=xl+(Rt-L)/2,sc=snap(ic),dx=xl+sc-ic;
+  lines.forEach((l,k)=>{const by=snap(top+k*lh)+capH/2,x0=W/2-tw(l)/2;
+   [...l].forEach((ch,i)=>{if(ch===' '||ch==='\u2002')return;const m=ox.measureText(ch),L=m.actualBoundingBoxLeft,Rt=m.actualBoundingBoxRight,xl=x0+ox.measureText(l.slice(0,i)).width+i*tr*fs,ic=xl+(Rt-L)/2,sc=snap(ic),dx=xl+sc-ic;
     ox.clearRect(0,0,W,Hh);ox.fillText(ch,dx,by);
     const xa=Math.max(0,Math.floor(dx-L-2)),xb=Math.min(W,Math.ceil(dx+Rt+2)),ya=Math.max(0,Math.floor(by-m.actualBoundingBoxAscent-2)),yb=Math.min(Hh,Math.ceil(by+m.actualBoundingBoxDescent+2));if(xb<=xa||yb<=ya)return;
     const w=xb-xa,d=ox.getImageData(xa,ya,w,yb-ya).data,cy=by-capH/2;

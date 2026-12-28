@@ -202,7 +202,7 @@ footer{background:#0b0b0b;color:#fff;position:relative}
 @media (max-width:900px){.hint .hm{display:none}.hint .hc{display:inline}}
 .stage .ring{position:absolute;left:0;top:0;width:120px;height:120px;margin:-60px 0 0 -60px;border:0;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s,width .3s,height .3s,margin .3s}
 .stage:hover .ring{opacity:1}
-.stage .ring::after{content:'Write me ↗';position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .3s}
+.stage .ring::after{content:'Write me \2197\FE0E';position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .3s}
 .stage.mail{cursor:pointer}
 .stage.mail .ring{background:transparent}
 .stage.mail .ring::after{opacity:1}
@@ -948,3 +948,4 @@ html.pt-leave body{transition-duration:.8s!important}
  html.mopen .mnav li{transform:none;opacity:1;transition-delay:calc(60ms + var(--i)*50ms)}
  .mnav .mft{display:flex;flex-wrap:wrap;gap:10px 22px}
 }
+.pf-f legend{margin-bottom:14px}
