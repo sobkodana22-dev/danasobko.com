@@ -246,7 +246,7 @@ if(st){
  const WORDS=[['SAY','HELLO'],['LET’S','TALK']];   /* only the two words, no logo frame (Dana 2026-12-21) */
  let W=0,Hh=0,D=1,gap=9,dots=[],wi=0,run=false,mouse={x:-1e4,y:-1e4},lastHit=0,idleT=0;
  const targets=word=>{const o=document.createElement('canvas');o.width=W;o.height=Hh;const ox=o.getContext('2d',{willReadFrequently:true});
-  const lines=(W<760&&word.length>1)?word:[word.join('\u2002')];const sm=W<760,wt=sm?600:800,tr=sm?.08:0,tw=l=>ox.measureText(l).width+([...l].length-1)*tr*fs;   /* phones: lighter letters with air between them so they don't merge (Dana 2026-12-29) */
+  const lines=(W<760&&word.length>1)?word:[word.join('\u2002')];const sm=W<760,wt=sm?700:800,tr=sm?.1:0,tw=l=>ox.measureText(l).width+([...l].length-1)*tr*fs;   /* phones: lighter letters with air between them so they don't merge (Dana 2026-12-29) */
   let fs=300;ox.font=`${wt} ${fs}px 'GC Matrix', Akihiko`;
   const mw=Math.max(...lines.map(tw));fs=Math.min(fs*W*(sm?.8:.86)/mw,(Hh*.62)/(lines.length*.86));ox.font=`${wt} ${fs}px 'GC Matrix', Akihiko`;
   /* every letter is sampled on a grid centred on its own ink, so a symmetric letter gets the same rows of dots left and right (Dana 2026-12-29) */
@@ -265,7 +265,7 @@ if(st){
   while(dots.length<pts.length)dots.push({x:Math.random()*W,y:Hh+Math.random()*80,vx:0,vy:0,tx:0,ty:0,a:0,ta:1});
   dots.forEach((p,i)=>{if(i<pts.length){p.tx=pts[i][0];p.ty=pts[i][1];p.ta=1}else{p.tx=Math.random()*W;p.ty=Hh+20+Math.random()*60;p.ta=0}});
   if(burst){dots.forEach(p=>{const dx=p.x-burst.x,dy=p.y-burst.y,d=Math.hypot(dx,dy)+1,k=Math.max(0,1-d/(W*.6))*26;p.vx+=dx/d*k+(Math.random()-.5)*6;p.vy+=dy/d*k+(Math.random()-.5)*6})}};
- resize=()=>{const r=st.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=Math.round(r.width);Hh=Math.round(r.height);if(!W||!Hh)return;cv.width=W*D;cv.height=Hh*D;x.setTransform(D,0,0,D,0,0);gap=W<760?6:W<1800?7:8;setWord(wi)};
+ resize=()=>{const r=st.getBoundingClientRect();D=Math.min(devicePixelRatio||1,2);W=Math.round(r.width);Hh=Math.round(r.height);if(!W||!Hh)return;cv.width=W*D;cv.height=Hh*D;x.setTransform(D,0,0,D,0,0);gap=W<760?4:W<1800?7:8;setWord(wi)};
  const R=()=>W<760?80:130;
  const frame=()=>{if(!run)return;const t=performance.now();x.clearRect(0,0,W,Hh);const rr=R(),rad=gap*.36;
   const wob=t*.0012;x.beginPath();const hot=[];
