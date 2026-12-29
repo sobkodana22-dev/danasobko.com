@@ -525,11 +525,11 @@ const FORM_URL='https://script.google.com/macros/s/AKfycbyCfn6a353Uw9pcUu4zZqlqQ
 (()=>{const f=document.querySelector('.pf');if(!f)return;const msg=f.querySelector('.pf-msg');
  const say=(t,c)=>{msg.textContent=t;msg.className='pf-msg lbl '+(c||'')};
  f.addEventListener('submit',async e=>{e.preventDefault();
-  let ok=true;['name','contact','message'].forEach(n=>{const el=f.elements[n],box=el.closest('.pf-f');const bad=!el.value.trim();box.classList.toggle('bad',bad);if(bad)ok=false});
-  if(!ok){say('Please fill in the fields marked *','err');return}
+  let ok=true;['contact'].forEach(n=>{const el=f.elements[n],box=el.closest('.pf-f');const bad=!el.value.trim();box.classList.toggle('bad',bad);if(bad)ok=false});
+  if(!ok){say('Leave your email or Telegram so I can reply','err');return}
   if(f.elements.website.value)return;   // bot
-  const d={name:f.elements.name.value.trim(),contact:f.elements.contact.value.trim(),need:[...f.querySelectorAll('[name=need]:checked')].map(x=>x.value).join(', '),
-   message:f.elements.message.value.trim(),timing:f.elements.timing.value.trim(),budget:f.elements.budget.value.trim(),page:location.href};
+  const d={name:f.elements.name.value.trim()||'(no name)',contact:f.elements.contact.value.trim(),need:[...f.querySelectorAll('[name=need]:checked')].map(x=>x.value).join(', '),
+   message:f.elements.message.value.trim()||'(no message)',timing:f.elements.timing.value.trim(),budget:f.elements.budget.value.trim(),page:location.href};
   if(!FORM_URL){const body=`Name: ${d.name}\nContact: ${d.contact}\nNeed: ${d.need}\nTiming: ${d.timing}\nBudget: ${d.budget}\n\n${d.message}`;
    location.href='mailto:'+C.mail+'?subject='+encodeURIComponent('New project – '+d.name)+'&body='+encodeURIComponent(body);say('Opening your mail app…');return}
   f.classList.add('sending');say('Sending…');
