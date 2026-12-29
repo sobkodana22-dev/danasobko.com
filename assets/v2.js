@@ -141,8 +141,8 @@ if(tilesEl){
  [0,9,6,15].forEach((s,k)=>{const f=document.createElement('a');f.className='tile';f.style.setProperty('--d',k);
   f.innerHTML='<div class="ph"><canvas role="img"></canvas></div><div class="fc"><span class="nm"><span></span></span><span class="mut kd"></span></div>';
   tilesEl.append(f);const t={el:f,ht:new Ht($('canvas',f),6),idx:s};TILES.push(t)});
- const caption=(t,anim)=>{const w=WORK[POOL[t.idx].i],nm=$('.nm>span',t.el),kd=$('.kd',t.el);t.el.href=caseUrl(w);$('canvas',t.el).setAttribute('aria-label',w.n+' — '+w.t);
-  const set=()=>{nm.textContent=w.n;kd.textContent=w.k+' — '+w.y};
+ const caption=(t,anim)=>{const w=WORK[POOL[t.idx].i],nm=$('.nm>span',t.el),kd=$('.kd',t.el);t.el.href=caseUrl(w);$('canvas',t.el).setAttribute('aria-label',w.n+' – '+w.t);
+  const set=()=>{nm.textContent=w.n;kd.textContent=w.k+' – '+w.y};
   if(!anim||RM){set();return}nm.style.transform='translateY(-110%)';setTimeout(()=>{nm.style.transition='none';nm.style.transform='translateY(110%)';set();nm.offsetWidth;nm.style.transition='';nm.style.transform='none'},600)};
  TILES.forEach(t=>caption(t,false));
  let tk=0;
@@ -155,8 +155,8 @@ if(tilesEl){
 const worksEl=$('#works');
 if(worksEl){
  worksEl.innerHTML=''; /* drop the plain links kept in the HTML for search engines */
- WORK.forEach((w,i)=>{const a=document.createElement('a');a.className='card c'+i;a.dataset.k=w.k;a.id='w'+i;a.href=caseUrl(w);a.dataset.cur='';a.setAttribute('aria-label',w.n+' — '+w.t);
-  a.innerHTML=`<div class="ph"><img src="${w.c}" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><div class="cap"><span><b class="up">${w.n}</b></span><span class="lbl yr">${w.k} — ${w.y}</span><em></em></div>`;
+ WORK.forEach((w,i)=>{const a=document.createElement('a');a.className='card c'+i;a.dataset.k=w.k;a.id='w'+i;a.href=caseUrl(w);a.dataset.cur='';a.setAttribute('aria-label',w.n+' – '+w.t);
+  a.innerHTML=`<div class="ph"><img src="${w.c}" alt="" loading="lazy"><canvas aria-hidden="true"></canvas></div><div class="cap"><span><b class="up">${w.n}</b></span><span class="lbl yr">${w.k} – ${w.y}</span><em></em></div>`;
   $('em',a).textContent=w.t;worksEl.append(a);
   const c={a,w,ht:null};
   /* the picture prints in through the dots while the card is on screen and dissolves back to white once it scrolls away */
@@ -194,13 +194,13 @@ if($('#svc')){
 }
 
 /* quotes: only real, approved client words */
- const Q=[["Bohdana created the identity for our magazine PIECES, and it turned out truly wow — I love it. She listened closely, and even the smallest fix was done the same evening. A talented designer: save her contact. I only recommend the best.",'Elisabeth Maltseva','Creator, PIECES Magazine'],
-  ["It turned out really beautiful. Bohdana kept what our customers love — the familiar 2 + S — and gave the brand the bold, grown-up look we were missing. The sharp apostrophe has exactly our attitude: confident, a little cheeky, never boring.",'Founder',"TWEN2’S"],
+ const Q=[["Bohdana created the identity for our magazine PIECES, and it turned out truly wow – I love it. She listened closely, and even the smallest fix was done the same evening. A talented designer: save her contact. I only recommend the best.",'Elisabeth Maltseva','Creator, PIECES Magazine'],
+  ["It turned out really beautiful. Bohdana kept what our customers love – the familiar 2 + S – and gave the brand the bold, grown-up look we were missing. The sharp apostrophe has exactly our attitude: confident, a little cheeky, never boring.",'Founder',"TWEN2’S"],
   ["Bohdana understood our vision from the very beginning and translated it into a visual identity that truly reflects our brand. Every detail feels intentional, from the logo to the packaging. The result is distinctive, cohesive and exactly what we were looking for.",'Sofiia Koval','Founder, AURA CUP'],
   ["Bohdana perfectly captured the character we envisioned for ICON. She created a bold, confident visual identity that feels both contemporary and timeless. Her attention to detail and understanding of our vision made the entire creative process seamless.",'Kateryna Bondar','Founder, ICON'],
   ["Working with Bohdana was a great experience. She understood the direction we wanted to take with URBAN KAY and translated it into a distinctive, cohesive visual identity. The result feels authentic to our agency and reflects exactly how we want to be perceived.",'Andrii Tkachenko','Founder, URBAN KAY'],
   ["We wanted packaging that would stand out without feeling overdesigned, and Bohdana found the perfect balance. She brought a fresh perspective to She Brew, creating a design that feels expressive, authentic and full of personality. We especially appreciated her attention to the smallest details.",'Daryna Lytvyn','Founder, SHE BREW']];
- /* AURA CUP (Sofiia Koval), ICON (Kateryna Bondar), URBAN KAY (Andrii Tkachenko), SHE BREW (Daryna Lytvyn): real, approved by the clients — kept in content/testimonials-draft.md */
+ /* AURA CUP (Sofiia Koval), ICON (Kateryna Bondar), URBAN KAY (Andrii Tkachenko), SHE BREW (Daryna Lytvyn): real, approved by the clients – kept in content/testimonials-draft.md */
  const qv=$('#qv');if(qv){
  Q.forEach(([t,n,r],i)=>{const d=document.createElement('figure');d.className='q'+(i?'':' on');d.dataset.approved='testimonial';
   d.innerHTML='<blockquote></blockquote><figcaption class="lbl"><span></span><br><span class="mut"></span></figcaption>';
@@ -286,7 +286,7 @@ if(st){
  st.addEventListener('pointerdown',e=>{const r=st.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;lastHit=performance.now();
   if(inWord(px,py)){st.classList.add('press');return}
   setWord((wi+1)%WORDS.length,{x:e.clientX-r.left,y:e.clientY-r.top})});
- $('#hintTxt').innerHTML=FINE?'<span class="hm">Move the cursor — c</span><span class="hc">C</span>lick the word to text me on Telegram':'Tap the word to text me on Telegram';
+ $('#hintTxt').innerHTML=FINE?'<span class="hm">Move the cursor – c</span><span class="hc">C</span>lick the word to text me on Telegram':'Tap the word to text me on Telegram';
  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!run){run=true;requestAnimationFrame(frame)}else if(!e.isIntersecting)run=false}).observe(st);
  let rT;new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(resize,120)}).observe(st);
 }
@@ -308,7 +308,7 @@ const PT=(()=>{
  /* dir 1 = cover (dots grow), dir -1 = reveal (dots shrink); a lemon wave runs just ahead / just behind the ink */
  const holes=(ox,oy,t)=>{x.globalCompositeOperation='source-over';x.clearRect(0,0,W,Hh);x.fillStyle='#fff';x.fillRect(0,0,W,Hh);x.globalCompositeOperation='destination-out';const md=Math.hypot(Math.max(ox,W-ox),Math.max(oy,Hh-oy));
   for(const [cx,cy] of cells){const d=Math.hypot(cx-ox,cy-oy)/md*.75;const k=cl((t-d)/.4);if(k>0)dot('#000',cx,cy,R*sm(sm(k)))}x.globalCompositeOperation='source-over'};
- let KEEP=null,PC=INK; /* PC: dot colour — ink for the intro, white between pages (Dana 2026-12-23) */
+ let KEEP=null,PC=INK; /* PC: dot colour – ink for the intro, white between pages (Dana 2026-12-23) */
  const frame=(ox,oy,t,dir)=>{x.clearRect(0,0,W,Hh);const md=Math.hypot(Math.max(ox,W-ox),Math.max(oy,Hh-oy));
   for(const [cx,cy,rn] of cells){if(KEEP&&cx>KEEP[0]&&cx<KEEP[2]&&cy>KEEP[1]&&cy<KEEP[3])continue;const d=Math.hypot(cx-ox,cy-oy)/md*.75;
    let ki=cl((t-d)/.4);if(dir<0)ki=1-ki;dot(PC,cx,cy,R*sm(sm(ki)))}};
@@ -332,7 +332,7 @@ const PT=(()=>{
   await new Promise(res=>{const step=now=>{const t=Math.min(1,(now-t0)/D);x.fillStyle=INK;x.fillRect(0,0,W,Hh);
    x.fillStyle='#fff';x.beginPath();for(const [px2,py] of pts){const r=g*.38*sm(cl((t*1.3-(py/Hh)*.5-(px2/W)*.3)/.45));if(r<.3)continue;x.moveTo(px2+r,py);x.arc(px2,py,r,0,6.2832)}x.fill();
    x.fillStyle='#ffffff99';x.font='500 14px "GC Matrix",sans-serif';x.textBaseline='alphabetic';x.textAlign='left';
-   const m=W<760?16:28;x.fillText('BOHDANA SOBKO — BRAND & GRAPHIC DESIGN',m,Hh-m);
+   const m=W<760?16:28;x.fillText('BOHDANA SOBKO – BRAND & GRAPHIC DESIGN',m,Hh-m);
    x.textAlign='right';x.fillText(String(Math.round(sm(t)*100)).padStart(3,'0'),W-m,Hh-m);x.textAlign='left';
    if(t<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
   await new Promise(r=>setTimeout(r,260))};
@@ -454,7 +454,7 @@ function draw(){raf=0;const sx=CW+GX,sy=CH+GY;
    const x=c*sx+ox,y=r*sy+oy+stag;card.el.style.transform=`translate3d(${x}px,${y}px,0)`;
    const key=c+':'+r+':'+seed+':'+items.length;if(card.key!==key){card.key=key;const d=pick(c,r);
     card.el.style.setProperty('--t',d.c);card.el.classList.toggle('ph',d.k==='photo');
-    const im=card.el.querySelector('img');if(im.getAttribute('src')!==d.i)im.src=d.i;im.alt=d.t+' — '+d.l;
+    const im=card.el.querySelector('img');if(im.getAttribute('src')!==d.i)im.src=d.i;im.alt=d.t+' – '+d.l;
     card.el.querySelector('small').textContent=d.l;card.el.querySelector('b').textContent=d.t;card.d=d}}}}
 const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
 // drag with momentum
@@ -481,7 +481,7 @@ if(!RM){let t0=performance.now();const drift=t=>{if(root.classList.contains('mov
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});
 ox=-(CW||260)*.3;spread();size()})();
 /* About statement slide: soft halftone field behind (black translucent dots that swell around the cursor)
-   and solid letters that bend away from the cursor like the footer dots — pushed, stretched and scaled, then spring back */
+   and solid letters that bend away from the cursor like the footer dots – pushed, stretched and scaled, then spring back */
 (()=>{const s=document.querySelector('.dslide'),t=s&&s.querySelector('.dst'),cv=s&&s.querySelector('.dsc');if(!t||!cv)return;
  const x=cv.getContext('2d'),RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const wrap=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();
@@ -531,10 +531,10 @@ const FORM_URL='https://script.google.com/macros/s/AKfycbyCfn6a353Uw9pcUu4zZqlqQ
   const d={name:f.elements.name.value.trim(),contact:f.elements.contact.value.trim(),need:[...f.querySelectorAll('[name=need]:checked')].map(x=>x.value).join(', '),
    message:f.elements.message.value.trim(),timing:f.elements.timing.value.trim(),budget:f.elements.budget.value.trim(),page:location.href};
   if(!FORM_URL){const body=`Name: ${d.name}\nContact: ${d.contact}\nNeed: ${d.need}\nTiming: ${d.timing}\nBudget: ${d.budget}\n\n${d.message}`;
-   location.href='mailto:'+C.mail+'?subject='+encodeURIComponent('New project — '+d.name)+'&body='+encodeURIComponent(body);say('Opening your mail app…');return}
+   location.href='mailto:'+C.mail+'?subject='+encodeURIComponent('New project – '+d.name)+'&body='+encodeURIComponent(body);say('Opening your mail app…');return}
   f.classList.add('sending');say('Sending…');
   try{await fetch(FORM_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
-   f.reset();say('Thank you! Your message is with me — I’ll get back to you soon.','ok')}
+   f.reset();say('Thank you! Your message is with me – I’ll get back to you soon.','ok')}
   catch(err){say('Couldn’t send. Please write me on Telegram @ddaannaaba or to '+C.mail,'err')}
   f.classList.remove('sending')});
  f.addEventListener('input',e=>{const b=e.target.closest('.pf-f');if(b)b.classList.remove('bad')});
