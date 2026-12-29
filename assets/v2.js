@@ -319,15 +319,19 @@ const PT=(()=>{
  const intro=async()=>{full();
   await Promise.race([document.fonts.load('800 200px "GC Matrix"'),new Promise(r=>setTimeout(r,900))]);
   const fs=Math.min(W*.42,Hh*.5),o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=Hh;
-  ox.font=`800 ${fs}px "GC Matrix",sans-serif`;ox.textBaseline='middle';
-  { /* full mark: BS + heart in a ring, same drawing as the header svg (Dana 2026-12-23) */
-   ox.textBaseline='alphabetic';const cap=ox.measureText('B').actualBoundingBoxAscent;ox.textBaseline='middle';
-   const wB=ox.measureText('BS').width,R=cap*.36,gp=cap*.08,x0=W/2-(wB+gp+2*R)/2,cx=x0+wB+gp+R,cy=Hh/2-cap/2+R,k=2*R/24;
-   ox.textAlign='left';ox.fillText('BS',x0,Hh/2);
-   ox.save();ox.translate(cx-12*k,cy-12*k);ox.scale(k,k);ox.lineWidth=2.6;ox.strokeStyle='#000';ox.beginPath();ox.arc(12,12,10.6,0,6.2832);ox.stroke();
-   ox.fill(new Path2D('M12 18.2l-5.4-5.5a3.2 3.2 0 1 1 5.4-3.8a3.2 3.2 0 1 1 5.4 3.8z'));ox.restore()}
-  const px=ox.getImageData(0,0,W,Hh).data,g=W<760?4:5,pts=[];   /* denser grid: crisper letter edges (Dana 2026-12-21) */
-  for(let yy=g/2;yy<Hh;yy+=g)for(let xx=g/2;xx<W;xx+=g)if(px[((yy|0)*W+(xx|0))*4+3]>128)pts.push([xx,yy,Math.random()]);
+  ox.font=`800 ${fs}px "GC Matrix",sans-serif`;
+  /* full mark: BS + heart in a ring. Each part is sampled on a grid centred on its own ink, so stems get equal rows of dots
+     and the ring and heart come out mirror-symmetric (Dana 2026-12-29) */
+  const g=W<760?4:5,pts=[],sn=v=>Math.round(v-.5)+.5;
+  ox.textAlign='left';ox.textBaseline='alphabetic';ox.fillStyle='#fff';
+  const cap=ox.measureText('B').actualBoundingBoxAscent,wB=ox.measureText('BS').width,R=cap*.36,gp=cap*.08,x0=W/2-(wB+gp+2*R)/2,cyc=sn(Hh/2),by=cyc+cap/2;
+  const grab=(cx,cy,a0,b0,a1,b1)=>{a0=Math.max(0,Math.floor(a0));b0=Math.max(0,Math.floor(b0));a1=Math.min(W,Math.ceil(a1));b1=Math.min(Hh,Math.ceil(b1));const w=a1-a0,h=b1-b0;if(w<1||h<1)return;
+   const d=ox.getImageData(a0,b0,w,h).data;for(let yy=cy-Math.floor((cy-b0)/g)*g;yy<b1;yy+=g)for(let xx=cx-Math.floor((cx-a0)/g)*g;xx<a1;xx+=g){const i=(((yy-.5|0)-b0)*w+((xx-.5|0)-a0))*4;if(i>=0&&i<d.length&&d[i+3]>128)pts.push([xx,yy,Math.random()])}};
+  [['B',x0],['S',x0+wB-ox.measureText('S').width]].forEach(([ch,lx])=>{const m=ox.measureText(ch),L=m.actualBoundingBoxLeft,Rt=m.actualBoundingBoxRight,ic=lx+(Rt-L)/2,c=sn(ic),dx=lx+c-ic;
+   ox.clearRect(0,0,W,Hh);ox.fillText(ch,dx,by);grab(c,cyc,dx-L-2,by-cap-fs*.05,dx+Rt+2,by+fs*.05)});
+  { const cx=sn(x0+wB+gp+R),cy=cyc+Math.round((R-cap/2)/g)*g,k=2*R/24;
+   ox.clearRect(0,0,W,Hh);ox.save();ox.translate(cx-12*k,cy-12*k);ox.scale(k,k);ox.lineWidth=2.6;ox.strokeStyle='#fff';ox.beginPath();ox.arc(12,12,10.6,0,6.2832);ox.stroke();
+   ox.fill(new Path2D('M12 18.2l-5.4-5.5a3.2 3.2 0 1 1 5.4-3.8a3.2 3.2 0 1 1 5.4 3.8z'));ox.restore();grab(cx,cy,cx-R-2,cy-R-2,cx+R+2,cy+R+2)}
   const D=1400,t0=performance.now();
   await new Promise(res=>{const step=now=>{const t=Math.min(1,(now-t0)/D);x.fillStyle=INK;x.fillRect(0,0,W,Hh);
    x.fillStyle='#fff';x.beginPath();for(const [px2,py] of pts){const r=g*.38*sm(cl((t*1.3-(py/Hh)*.5-(px2/W)*.3)/.45));if(r<.3)continue;x.moveTo(px2+r,py);x.arc(px2,py,r,0,6.2832)}x.fill();
